@@ -326,3 +326,23 @@ blockquote small{display:block;margin-top:8px;color:var(--muted);font-size:.8rem
 .qpaper .pill{color:var(--accent)}
 .qpaper .actions{margin:14px 0 6px}
 .qpaper .actions .btn{min-height:42px;padding:0 14px;font-size:.88rem}
+
+/* ── share the app ── */
+.topbtns{display:flex;align-items:center;gap:8px}
+.sharebtn{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);background:var(--paper);border-radius:50%;padding:0}
+.sharebtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+#sharedlg{position:fixed;width:min(26rem,calc(100% - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:28px 22px 22px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--paper);color:var(--ink);box-shadow:var(--shadow);text-align:center}
+#sharedlg::backdrop{background:rgba(30,12,10,.55)}
+#sharedlg h2{font-size:1.7rem;padding:0 36px;margin-bottom:10px;outline:0}
+#sharedlg p{color:var(--muted);font-size:.95rem}
+.dlgclose{position:absolute;top:10px;right:10px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:50%;background:var(--sunk);color:var(--muted);padding:0}
+.dlgclose::after{content:"";position:absolute;inset:-4px}
+.dlgclose svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.qrframe{display:inline-block;margin:16px auto 6px;padding:10px;background:#fff;border:1px solid var(--line);border-radius:14px}
+.qrframe svg{display:block;width:210px;height:210px;max-width:60vw;max-height:60vw}
+#sharedlg .shareurl{word-break:break-all;font-size:.82rem}
+.sharebtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 12px}
+.sharebtns .btn{text-decoration:none}
+.btn.wa{background:#1f8f4e;color:#fff}
+#sharedlg .sharenote{font-size:.82rem}

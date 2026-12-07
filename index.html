@@ -22,7 +22,10 @@
     <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><use href="#pod"/></svg>
     <span>Koko<b>Lab</b></span>
   </a>
-  <button class="langbtn" id="langbtn" type="button"></button>
+  <div class="topbtns">
+    <button class="sharebtn" id="sharebtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M18 18h3v3h-3z"/><path d="M6 6h1v1H6zM17 6h1v1h-1zM6 17h1v1H6z" fill="currentColor"/></svg></button>
+    <button class="langbtn" id="langbtn" type="button"></button>
+  </div>
 </header>
 
 <main id="view" tabindex="-1"></main>
@@ -49,6 +52,21 @@
   <button type="button" data-lang="zh" lang="zh-Hans">中文</button>
 </div>
 
+<dialog id="sharedlg" aria-labelledby="sharettl">
+  <form method="dialog">
+    <button class="dlgclose" id="shareclose" value="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="sharettl" tabindex="-1" autofocus></h2>
+    <p id="sharelead"></p>
+    <div class="qrframe" id="shareqr"></div>
+    <p class="shareurl"><a id="shareurl" href="./"></a></p>
+    <div class="sharebtns">
+      <a class="btn wa" id="sharewa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l1.7-5A8.5 8.5 0 1 1 8 19.3Z"/></svg><span id="sharewatxt"></span></a>
+      <button class="btn soft" type="button" id="sharecopy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span id="sharecopytxt"></span></button>
+    </div>
+    <p class="sharenote" id="sharenote"></p>
+  </form>
+</dialog>
+
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="pod" viewBox="0 0 32 32">
     <rect width="32" height="32" rx="8" fill="#5a1622"/>
@@ -60,6 +78,7 @@
   </symbol>
 </svg>
 
+<script src="./qrcode.js"></script>
 <script src="./data.js"></script>
 <script src="./zh.js"></script>
 <script src="./journal.js"></script>

@@ -22,6 +22,7 @@ if (FIRST_LAUNCH) LANG = "en";
 
 var T = {
   en: {
+    shareApp: "Share KokoLab", shareAppS: "QR code, WhatsApp or copy the link", shareLead: "Scan the QR code to open KokoLab on another phone, or send the link.", shareWa: "Share via WhatsApp", shareCopy: "Copy link", shareNote: "Only the app link is shared. Your saved items stay on this device.", shareMsg: "Explore Malaysian cocoa innovations with KokoLab:", qrAlt: "QR code for the KokoLab link",
     home: "Home", products: "Products", quiz: "Quiz", industry: "Industry", more: "More",
     heroEyebrow: "From lab to market", heroTitle: "<em>42</em> cocoa ideas in your pocket",
     heroText: "Sensors, biopesticides, skincare and chocolate from Malaysian Cocoa Board research. Tap, search and collect them all.",
@@ -66,6 +67,7 @@ var T = {
     version: "This copy: {d}", newVer: "A new version is ready", refresh: "Refresh"
   },
   ms: {
+    shareApp: "Kongsi KokoLab", shareAppS: "Kod QR, WhatsApp atau salin pautan", shareLead: "Imbas kod QR untuk membuka KokoLab pada telefon lain, atau hantar pautan.", shareWa: "Kongsi melalui WhatsApp", shareCopy: "Salin pautan", shareNote: "Hanya pautan aplikasi dikongsi. Item yang anda simpan kekal pada peranti ini.", shareMsg: "Terokai inovasi koko Malaysia dengan KokoLab:", qrAlt: "Kod QR untuk pautan KokoLab",
     home: "Utama", products: "Produk", quiz: "Kuiz", industry: "Industri", more: "Lagi",
     heroEyebrow: "Dari makmal ke pasaran", heroTitle: "<em>42</em> idea koko dalam poket anda",
     heroText: "Penderia, biopestisid, penjagaan kulit dan coklat hasil penyelidikan Lembaga Koko Malaysia. Tekan, cari dan kumpul semuanya.",
@@ -249,6 +251,7 @@ var I = {
   heart: '<svg viewBox="0 0 24 24"><path d="M12 20.500s-7.500-4.600-7.500-10.200A4.300 4.300 0 0112 7.600a4.300 4.300 0 017.500 2.700c0 5.600-7.500 10.200-7.500 10.200z" stroke-linejoin="round"/></svg>',
   mark: '<svg viewBox="0 0 24 24"><path d="M6 3.500h12v17l-6-4.500-6 4.500z" stroke-linejoin="round"/></svg>',
   journal: '<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v15H6a2 2 0 00-2 2zM4 20a2 2 0 002 2h13v-4M8 7.500h7M8 11h7"/></svg>',
+  qr: '<svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h3v3h-3zM20 14v.01M14 20h.01M18 18h3v3h-3z"/></svg>',
   share: '<svg viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.500-3.500"/></svg>',
   globe: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.500 3 14.500 0 18M12 3c-3 3.500-3 14.500 0 18"/></svg>',
@@ -529,6 +532,7 @@ function vMore() {
     item(I.info, t("mAbout"), t("mAboutS"), 'href="#/about"') +
     item(I.pin, t("mDir"), t("mDirS", { n: OFFICES.length }), 'href="#/directory"') +
     item(I.globe, t("mPortals"), t("mPortalsS", { n: PORTALS.length }), 'href="#/portals"') +
+    item(I.qr, t("shareApp"), t("shareAppS"), 'type="button" data-shareapp', "button") +
     item(I.info, t("mLang"), t("mLangS"), 'type="button" data-langpick', "button") +
     (deferredInstall ? item(I.down, t("mInstall"), t("mInstallS"), 'type="button" data-install', "button") : "") +
     item(I.reset, t("mReset"), t("mResetS"), 'type="button" data-resetpass', "button") +
@@ -594,6 +598,7 @@ function applyLang() {
   $("#langbtn").textContent = { en: "EN", ms: "BM", zh: "中文" }[LANG];
   $("#langbtn").setAttribute("aria-label", "Language · Bahasa · 语言");
   $("#toasttxt").textContent = t("newVer"); $("#toastgo").textContent = t("refresh");
+  $("#sharebtn").setAttribute("aria-label", t("shareApp")); $("#sharebtn").title = t("shareApp");
   render(true);
 }
 function setLang(l) {
@@ -626,6 +631,35 @@ document.addEventListener("pointerdown", function (e) {      /* touch: a chart l
 });
 function announce(msg) { var n = $("#live"); n.textContent = ""; setTimeout(function () { n.textContent = msg; }, 60); }
 
+/* ── share the app: QR code, WhatsApp, copy link ── */
+function appUrl() { var u = new URL("./", location.href); u.search = ""; u.hash = ""; return u.href; }
+function qrSvg(text) {
+  var qr = qrcode(0, "M"); qr.addData(text, "Byte"); qr.make();
+  var n = qr.getModuleCount(), m = 4, size = n + m * 2, d = "";
+  for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) if (qr.isDark(r, c)) d += "M" + (c + m) + " " + (r + m) + "h1v1h-1z";
+  return '<svg viewBox="0 0 ' + size + " " + size + '" role="img" aria-label="' + esc(t("qrAlt")) + '" shape-rendering="crispEdges"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#5a1622"/></svg>';
+}
+function waUrl(url) { return "https://wa.me/?text=" + encodeURIComponent(t("shareMsg") + " " + url); }
+var shareOpener = null;
+function openShare() {
+  var dlg = $("#sharedlg"), url = appUrl();
+  $("#sharettl").textContent = t("shareApp"); $("#sharelead").textContent = t("shareLead");
+  $("#shareurl").textContent = url; $("#shareurl").href = url;
+  $("#sharewa").href = waUrl(url); $("#sharewatxt").textContent = t("shareWa");
+  $("#sharecopytxt").textContent = t("shareCopy"); $("#sharenote").textContent = t("shareNote");
+  $("#shareclose").setAttribute("aria-label", t("close")); $("#shareclose").title = t("close");
+  try { $("#shareqr").innerHTML = qrSvg(url); } catch (e) { $("#shareqr").hidden = true; }
+  shareOpener = document.activeElement;
+  if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open", "");
+  $("#sharettl").focus({ preventScroll: true });
+}
+function closeShare() { var dlg = $("#sharedlg"); if (dlg.close) dlg.close(); else { dlg.removeAttribute("open"); dlg.dispatchEvent(new Event("close")); } }
+$("#sharebtn").onclick = openShare;
+$("#shareclose").onclick = function (e) { e.preventDefault(); closeShare(); };
+$("#sharecopy").onclick = function () { copyText(appUrl(), t("copied")); };
+$("#sharedlg").addEventListener("close", function () { if (shareOpener && document.contains(shareOpener)) shareOpener.focus({ preventScroll: true }); });
+$("#sharedlg").addEventListener("click", function (e) { if (e.target === this) closeShare(); });   /* tap outside closes */
+
 /* ── events ── */
 window.addEventListener("hashchange", function () {
   /* remember a list's position only when a detail page is opened from that list */
@@ -649,7 +683,7 @@ $("#tabs").addEventListener("click", function (e) {
 });
 
 document.addEventListener("click", function (e) {
-  var el = e.target.closest("[data-fav],[data-cat],[data-tag],[data-reset],[data-surprise],[data-catf],[data-tagf],[data-saved],[data-clear],[data-qstart],[data-opt],[data-qnext],[data-qshow],[data-qpanel],[data-langpick],[data-install],[data-resetpass],[data-savedlink],[data-read],[data-jy],[data-jtp],[data-jsaved],[data-jclear],[data-jmore],[data-jkw],[data-jreset],[data-readslink],#dfav,#dshare,#aread,#acite,#ashare");
+  var el = e.target.closest("[data-fav],[data-cat],[data-tag],[data-reset],[data-surprise],[data-catf],[data-tagf],[data-saved],[data-clear],[data-qstart],[data-opt],[data-qnext],[data-qshow],[data-qpanel],[data-langpick],[data-shareapp],[data-install],[data-resetpass],[data-savedlink],[data-read],[data-jy],[data-jtp],[data-jsaved],[data-jclear],[data-jmore],[data-jkw],[data-jreset],[data-readslink],#dfav,#dshare,#aread,#acite,#ashare");
   if (!el) return;
   var d = el.dataset;
   if ("fav" in d) { e.preventDefault(); el.setAttribute("aria-pressed", toggleFav(d.fav)); if (filt.saved && route() === "products") refreshGrid(); return; }
@@ -728,6 +762,7 @@ document.addEventListener("click", function (e) {
     render(); return;
   }
   if ("langpick" in d) { showLangPick(true); return; }
+  if ("shareapp" in d) { openShare(); return; }
   if ("install" in d) { if (deferredInstall) { deferredInstall.prompt(); deferredInstall = null; render(true); } return; }
   if ("resetpass" in d) { if (!window.confirm(t("confirmReset"))) return; seen = []; store.set("seen", "[]"); store.set("best", "0"); snack(t("resetDone")); return; }
   if (el.id === "dfav") {
