@@ -646,6 +646,7 @@ function openShare() {
   $("#sharettl").textContent = t("shareApp"); $("#sharelead").textContent = t("shareLead");
   $("#shareurl").textContent = url; $("#shareurl").href = url;
   $("#sharewa").href = waUrl(url); $("#sharewatxt").textContent = t("shareWa");
+  clearTimeout(copyTimer); $("#sharecopy").classList.remove("done"); $("#sharelive").textContent = "";
   $("#sharecopytxt").textContent = t("shareCopy"); $("#sharenote").textContent = t("shareNote");
   $("#shareclose").setAttribute("aria-label", t("close")); $("#shareclose").title = t("close");
   try { $("#shareqr").innerHTML = qrSvg(url); } catch (e) { $("#shareqr").hidden = true; }
@@ -656,7 +657,30 @@ function openShare() {
 function closeShare() { var dlg = $("#sharedlg"); if (dlg.close) dlg.close(); else { dlg.removeAttribute("open"); dlg.dispatchEvent(new Event("close")); } }
 $("#sharebtn").onclick = openShare;
 $("#shareclose").onclick = function (e) { e.preventDefault(); closeShare(); };
-$("#sharecopy").onclick = function () { copyText(appUrl(), t("copied")); };
+/* Copy inside the dialog: a modal dialog hides the page's snack bar and blocks
+   a helper field placed outside it, so both the fallback and the feedback live here. */
+var copyTimer;
+function dialogCopy(text) {
+  var ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.cssText = "position:absolute;left:-9999px;top:0;opacity:0";
+  $("#sharedlg form").appendChild(ta); ta.focus({ preventScroll: true }); ta.select(); ta.setSelectionRange(0, text.length);
+  var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+  ta.remove(); $("#sharecopy").focus({ preventScroll: true }); return ok;
+}
+function shareCopied(ok) {
+  var b = $("#sharecopy"); clearTimeout(copyTimer);
+  if (ok) {
+    $("#sharecopytxt").textContent = t("copied"); b.classList.add("done"); $("#sharelive").textContent = t("copied");
+    copyTimer = setTimeout(function () { $("#sharecopytxt").textContent = t("shareCopy"); b.classList.remove("done"); $("#sharelive").textContent = ""; }, 2500);
+  } else {          /* last resort: highlight the link so it can be copied by hand */
+    $("#sharenote").textContent = t("citeFail"); $("#sharelive").textContent = t("citeFail");
+    var r = document.createRange(); r.selectNodeContents($("#shareurl")); var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  }
+}
+$("#sharecopy").onclick = function () {
+  var url = appUrl();
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(function () { shareCopied(true); }, function () { shareCopied(dialogCopy(url)); });
+  else shareCopied(dialogCopy(url));
+};
 $("#sharedlg").addEventListener("close", function () { if (shareOpener && document.contains(shareOpener)) shareOpener.focus({ preventScroll: true }); });
 $("#sharedlg").addEventListener("click", function (e) { if (e.target === this) closeShare(); });   /* tap outside closes */
 
