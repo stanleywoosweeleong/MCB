@@ -346,3 +346,4 @@ blockquote small{display:block;margin-top:8px;color:var(--muted);font-size:.8rem
 .sharebtns .btn{text-decoration:none}
 .btn.wa{background:#1f8f4e;color:#fff}
 #sharedlg .sharenote{font-size:.82rem}
+.btn.soft.done{background:var(--good);color:var(--paper)}
