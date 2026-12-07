@@ -4,6 +4,7 @@
 
 var ZH = {
   ui: {
+    shareApp: "分享 KokoLab", shareAppS: "二维码、WhatsApp 或复制链接", shareLead: "扫描二维码即可在另一部手机上打开 KokoLab，或直接发送链接。", shareWa: "通过 WhatsApp 分享", shareCopy: "复制链接", shareNote: "仅分享应用链接，您收藏的内容仍保存在此设备。", shareMsg: "用 KokoLab 探索马来西亚可可创新：", qrAlt: "KokoLab 链接二维码",
     home: "首页", products: "产品", quiz: "问答", industry: "产业", more: "更多",
     heroEyebrow: "从实验室到市场", heroTitle: "<span class=\"nb\"><em>42</em> 项可可创新</span><br><span class=\"nb\">尽在掌中</span>",
     heroText: "<span class=\"nb\">传感器、</span><span class=\"nb\">生物农药、</span><span class=\"nb\">护肤品与巧克力，</span><span class=\"nb\">全部来自</span><span class=\"nb\">马来西亚可可局的</span><span class=\"nb\">研究成果。</span><span class=\"nb\">点一点、</span><span class=\"nb\">搜一搜，</span><span class=\"nb\">把它们全部收集起来。</span>",

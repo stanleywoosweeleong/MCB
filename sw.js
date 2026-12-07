@@ -25,6 +25,7 @@ var SHELL = [
   "./data.js",
   "./zh.js",
   "./journal.js",
+  "./qrcode.js",
   "./manifest.webmanifest",
   "./fonts/anton.woff2",
   "./icons/icon-192.png",
